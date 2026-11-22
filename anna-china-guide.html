@@ -56,6 +56,17 @@ html[data-cwhr-mode][data-cwhr-composing]:not(#__cwhr_), html[data-cwhr-mode][da
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>China Essentials for Anna</title>
 
+<style>
+.apps{list-style:none;padding:0;margin:0 0 12px}
+.app{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(128,128,128,.2)}
+.app img{border-radius:8px;flex:none}
+.app span{flex:1;min-width:0}
+.app small{opacity:.75}
+.play{flex:none;padding:6px 12px;border-radius:999px;background:#01875f;color:#fff!important;text-decoration:none;font-size:14px;font-weight:600}
+</style>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll('input[type=checkbox]').forEach((c,i)=>{const k="anna-cb-"+i;try{c.checked=localStorage.getItem(k)==="1"}catch(e){}c.addEventListener("change",()=>{try{localStorage.setItem(k,c.checked?"1":"0")}catch(e){}})})});
+</script>
 </head>
 <body id="artifacts-component-root-html">
 <header>
@@ -63,7 +74,7 @@ html[data-cwhr-mode][data-cwhr-composing]:not(#__cwhr_), html[data-cwhr-mode][da
 <p>Two weeks · Beijing, Shanghai &amp; more · Australian passport · Samsung phone<br>Updated 21 November 2026</p>
 </header>
 <nav>
-<a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#visa">Visa</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#internet">Internet</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#pay">Paying</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#maps">Maps</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#apps">Apps</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#passport">Passport</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#bits">Practical</a><a href="https://www.claudeusercontent.com/?domain=claude.ai&amp;parentOrigin=https%3A%2F%2Fclaude.ai&amp;errorReportingMode=parent&amp;formattedSpreadsheets=true&amp;theme=light&amp;contentType=text%2Fhtml#checklist">Checklist</a>
+<a href="#visa">Visa</a><a href="#internet">Internet</a><a href="#pay">Paying</a><a href="#maps">Maps</a><a href="#apps">Apps</a><a href="#passport">Passport</a><a href="#bits">Practical</a><a href="#checklist">Checklist</a>
 </nav>
 <main>
 <p>Do the "before you fly" items at home, on home Wi-Fi, with your Australian SIM working. Several of them need an SMS code, and many apps and websites can't be downloaded once you're in China.</p>
@@ -117,14 +128,7 @@ html[data-cwhr-mode][data-cwhr-composing]:not(#__cwhr_), html[data-cwhr-mode][da
 </ul></section>
 
 <section id="apps"><h2>5. Apps to install before flying</h2>
-<ul>
-<li><b>Alipay</b>: payments, DiDi, metro, translator</li>
-<li><b>WeChat</b>: messaging, backup payments</li>
-<li><b>Amap</b>: maps</li>
-<li><b>DiDi</b>: taxis (optional if you use it via Alipay)</li>
-<li><b>Trip.com</b>: trains, flights, hotels</li>
-<li><b>Google Translate</b> with the <b>Chinese offline pack downloaded</b> (or Microsoft Translator)</li>
-<li>Your eSIM app, plus a VPN if you've decided on one</li>
+<ul></ul><ul class="apps"><li class="app"><img src="https://www.google.com/s2/favicons?domain=alipay.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>Alipay</b><br><small>payments, DiDi, metro, translator</small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=wechat.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>WeChat</b><br><small>messaging, backup payments</small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.tencent.mm" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=amap.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>Amap (高德地图)</b><br><small>maps</small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.autonavi.minimap" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=didiglobal.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>DiDi Rider</b><br><small>taxis (optional if you use it via Alipay)</small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.didiglobal.passenger" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=trip.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>Trip.com</b><br><small>trains, flights, hotels</small></span><a class="play" href="https://play.google.com/store/apps/details?id=ctrip.english" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=translate.google.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>Google Translate</b><br><small>download the <b>Chinese offline pack</b></small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.google.android.apps.translate" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=microsoft.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>Microsoft Translator</b><br><small>alternative translator</small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.microsoft.translator" target="_blank" rel="noopener">Google Play</a></li><li class="app"><img src="https://www.google.com/s2/favicons?domain=airalo.com&amp;sz=64" alt="" width="32" height="32" loading="lazy"><span><b>Airalo</b><br><small>eSIM option (or Holafly, Nomad, Saily)</small></span><a class="play" href="https://play.google.com/store/apps/details?id=com.mobillium.airalo" target="_blank" rel="noopener">Google Play</a></li></ul><ul><li>A VPN if you've decided on one</li>
 <li>Save offline copies of bookings, tickets and a passport scan on the phone itself, not only in Gmail or Google Drive</li>
 </ul></section>
 
