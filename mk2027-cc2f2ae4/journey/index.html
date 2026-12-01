@@ -290,11 +290,11 @@ async function run(i){
 }
 
 // ---------- music, through the official YouTube player ----------
-const TR={jp:[[['rbTsG9jrJsU',58],['C35DrtPlUbc',58]],'Sukiyaki · Kyu Sakamoto'],fr:[[['-0KvBnIvTFs',25],['rzeLynj1GYM',25],['qr33XO5lWAI',25]],'La vie en rose · Édith Piaf'],it:[[['-UkhT0N1aiI',38],['8VGy6OLz0WI',38]],'Volare · Domenico Modugno'],mt:[[['qu-3YoBYrCo',37],['h2Qsr-8WWl4',40],['S4fHMmPqC80',40]],'7th Wonder · Ira Losco'],gr:[[['vxw1QaqnbPU',0],['QskFT7AaKH0',0],['Xsen9Jh-TPo',0]],'Zorba’s Dance · Mikis Theodorakis'],au:[[['XfR9iY5y94s',28],['EeeBH294v6I',28]],'Down Under · Men at Work']};
+const TR={jp:[[['rbTsG9jrJsU',58],['C35DrtPlUbc',58]],'Sukiyaki · Kyu Sakamoto'],fr:[[['-0KvBnIvTFs',25],['rzeLynj1GYM',25],['qr33XO5lWAI',25]],'La vie en rose · Édith Piaf'],it:[[['-UkhT0N1aiI',38],['8VGy6OLz0WI',38]],'Volare · Domenico Modugno'],mt:[[['rFRkkP11Og0',0],['Ao3GrVtSf28',0],['Dnjrfmuq_qg',0]],'Maltese makjetta · traditional folk'],it2:[[['-_B4A2yym8k',65],['E_0i7Arjep4',65],['nVUHHW1tJYA',58]],'Con te partirò · Andrea Bocelli'],gr:[[['vxw1QaqnbPU',0],['QskFT7AaKH0',0],['Xsen9Jh-TPo',0]],'Zorba’s Dance · Mikis Theodorakis'],au:[[['XfR9iY5y94s',28],['EeeBH294v6I',28]],'Down Under · Men at Work']};
 const ld=v=>yt.loadVideoById({videoId:v[0],startSeconds:v[1]});
-const trackOf=i=>i<=3?'jp':i<=7?'fr':i<=12?'it':i<=14?'mt':i<=17?'it':'gr';
+const trackOf=i=>i<=3?'jp':i<=7?'fr':i<=12?'it':i<=14?'mt':i<=17?'it2':'gr';
 // rough loudness match: the 1940s-60s recordings play at full volume, the louder modern masters are turned down
-const GAIN={jp:100,fr:100,it:100,mt:68,gr:80,au:66};
+const GAIN={jp:100,fr:100,it:100,it2:75,mt:85,gr:80,au:66};
 let alt=0,vol=0,looping=false;const VM=()=>GAIN[curTrack]||85;
 let yt=null,ytReady=false,curTrack=null,sound=false,fadeT=null;
 const cueOf=()=>TR[curTrack][0][alt]||TR[curTrack][0][0];
