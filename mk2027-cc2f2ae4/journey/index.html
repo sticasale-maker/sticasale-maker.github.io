@@ -278,7 +278,8 @@ async function run(i){
   if(!await fly(view,my))return;
   for(const l of s.legs){const x={l,t:0};live.push(x);const g=arcPts(l);const a=toS(g[0]),b=toS(g[2]);
     const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    if(!await tween(Math.max(650,Math.min(l[2]==='air'?2200:1500,400+len*2.2)),t=>{x.t=ease(t);head=x.end},my))return}
+    if(!await tween(Math.max(650,Math.min(l[2]==='air'?2200:1500,400+len*2.2)),t=>{x.t=ease(t);head=x.end},my))return
+    if(l[3]==='marco'&&CTRY[l[1]])music(i,CTRY[l[1]])} // a new country's song starts the moment the route touches down there
   head=null;
   music(i,i===S.length-1?'au':null); // the song starts on landing
   if(s.focus&&!await fly(fit(s.focus),my,1100))return;
@@ -292,18 +293,19 @@ async function run(i){
 // ---------- music, through the official YouTube player ----------
 const TR={jp:[[['rbTsG9jrJsU',58],['C35DrtPlUbc',58]],'Sukiyaki · Kyu Sakamoto'],fr:[[['-0KvBnIvTFs',25],['rzeLynj1GYM',25],['qr33XO5lWAI',25]],'La vie en rose · Édith Piaf'],it:[[['-UkhT0N1aiI',38],['8VGy6OLz0WI',38]],'Volare · Domenico Modugno'],mt:[[['rFRkkP11Og0',0],['Ao3GrVtSf28',0],['Dnjrfmuq_qg',0]],'Maltese makjetta · traditional folk'],it2:[[['-_B4A2yym8k',65],['E_0i7Arjep4',65],['nVUHHW1tJYA',58]],'Con te partirò · Andrea Bocelli'],gr:[[['vxw1QaqnbPU',0],['QskFT7AaKH0',0],['Xsen9Jh-TPo',0]],'Zorba’s Dance · Mikis Theodorakis'],au:[[['XfR9iY5y94s',30],['EeeBH294v6I',30]],'Down Under · Men at Work']};
 const ld=v=>yt.loadVideoById({videoId:v[0],startSeconds:v[1]});
+const CTRY={};for(const [k,ks] of Object.entries({jp:'hnd nrt chi ika shj',fr:'gva ann par cha',it:'mon tur cam gen cta mil sal str',mt:'mla val cir mgr goz',it2:'bri lec ost cis tra pol mat',gr:'ath chq vam sfa lou chn bal ela fal',au:'syd'}))for(const p of ks.split(' '))CTRY[p]=k;
 const trackOf=i=>i<=3?'jp':i<=7?'fr':i<=12?'it':i<=14?'mt':i<=17?'it2':'gr';
 // rough loudness match: the 1940s-60s recordings play at full volume, the louder modern masters are turned down
 const GAIN={jp:100,fr:100,it:100,it2:75,mt:85,gr:80,au:66};
-let alt=0,vol=0,looping=false,reps=0;const VM=()=>GAIN[curTrack]||85;
+let alt=0,vol=0,looping=false,reps=0,pending=false;const VM=()=>GAIN[curTrack]||85;
 let yt=null,ytReady=false,curTrack=null,sound=false,fadeT=null;
 const cueOf=()=>TR[curTrack][0][alt]||TR[curTrack][0][0];
 function fadeTo(v,ms,then){clearInterval(fadeT);const v0=vol,t0=performance.now();
   fadeT=setInterval(()=>{const t=Math.min(1,(performance.now()-t0)/ms),e=t*t*(3-2*t);vol=v0+(v-v0)*e;yt.setVolume(Math.round(vol));if(t>=1){clearInterval(fadeT);then&&then()}},50)}
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:TR.jp[0][0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},
   events:{onReady:()=>{ytReady=true},
-    onStateChange:e=>{},
-    onError:()=>{if(!curTrack)return;alt++;const l=TR[curTrack][0];if(alt<l.length)ld(l[alt])}}})};
+    onStateChange:e=>{if(e.data===1&&pending){pending=false;vol=0;yt.setVolume(0);yt.unMute();fadeTo(VM(),3500)}},
+    onError:()=>{if(!curTrack)return;alt++;const l=TR[curTrack][0];if(alt<l.length){pending=true;yt.mute();ld(l[alt])}}}})};
 {const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{$('#go').innerHTML='&#9654;&nbsp; Play the journey';$('#silent').hidden=true;$('.start p').hidden=true};document.head.append(sc)}
 // fade out over the last seconds of a recording, then back to its chorus and fade in again
 setInterval(()=>{if(!ytReady||!sound||!curTrack||looping||!yt.getDuration)return;const d=yt.getDuration(),t=yt.getCurrentTime();
@@ -314,10 +316,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic(3
 function music(i,force){
   if(!ytReady||!sound)return;const k=force||trackOf(i);if(k===curTrack)return;
   const first=curTrack===null;curTrack=k;alt=0;reps=0;looping=false;$('#npTitle').textContent='♪ '+TR[k][1];
-  const start=()=>{vol=0;yt.setVolume(0);ld(TR[k][0][0]);fadeTo(VM(),2600)};
+  const start=()=>{clearInterval(fadeT);vol=0;pending=true;yt.mute();yt.setVolume(0);ld(TR[k][0][0])};
   if(first)start();else fadeTo(0,1800,start);
 }
-$('#go').onclick=()=>{$('#start').hidden=true;if(ytReady){sound=true;yt.mute();yt.playVideo();setTimeout(()=>{if(curTrack===null)yt.pauseVideo();yt.unMute()},700)}muteUI();playing=true;go(0)};
+$('#go').onclick=()=>{$('#start').hidden=true;if(ytReady){sound=true;yt.mute();yt.playVideo();setTimeout(()=>{if(curTrack===null){yt.pauseVideo();yt.unMute()}},700)}muteUI();playing=true;go(0)};
 $('#silent').onclick=()=>{$('#start').hidden=true;muteUI();playing=true;go(0)};
 const muteUI=()=>{$('#mute').style.opacity=sound?1:.45;$('#mute').setAttribute('aria-label',sound?'Music off':'Music on');$('#np').classList.toggle('on',sound)};
 $('#mute').onclick=()=>{if(!ytReady)return;sound=!sound;muteUI();if(sound){curTrack=null;music(cur)}else stopMusic()};
