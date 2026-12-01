@@ -146,7 +146,7 @@ const S=[
 {n:19,stop:'chn',t:'Chania',when:'Wed 26 – Fri 28 May · 2 nights',who:['marco','kelly'],img:['chania'],legs:[['lou','sfa','walk','marco'],['sfa','chn','road','marco']],note:'Two nights back in town, with Marco’s birthday dinner by the old harbour on Thursday 27 May.'},
 {chap:'Home',t:'Home to Sydney',when:'Fri 28 – Sat 29 May',who:['marco','kelly'],legs:[['chq','ath','air','marco'],['ath','dxb','air','marco'],['dxb','syd','air','marco'],['ath','doh','air','kelly'],['doh','syd','air','kelly']],box:[-5,-40,155,52],note:'Kelly leaves Chania in the morning via Athens and Doha; Marco at 12:55 via Athens and Dubai. Both land in Sydney on Saturday.'}
 ];
-let SKIP=[];if(/[?&]europe\b/.test(location.search)){SKIP=S.splice(0,4);delete C.massimo;
+const FULL=S.map(x=>({...x,legs:x.legs.slice()}));let SKIP=[];if(/[?&]europe\b/.test(location.search)){SKIP=S.splice(0,4);delete C.massimo;
  for(const x of S){x.legs=x.legs.filter(l=>l[3]!=='massimo');x.who=x.who.filter(w=>w!=='massimo');if(x.note)x.note=x.note.replace(/\s*Massimo flies home from Narita\./,'')}
  S[0].chap='Marco from Japan, Kelly from Australia';
  document.querySelector('.eyebrow').textContent='Spring 2027 · 22 Apr – 29 May';
@@ -260,7 +260,7 @@ function tween(ms,fn,my){return new Promise(res=>{if(reduce)ms=Math.min(ms,1);co
   const step=n=>{if(my!==tok)return res(false);const t=Math.min(1,(n-t0)/ms);fn(t);t<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
 const legMs=(l,len)=>Math.max(650,Math.min(l[2]==='air'?3200:2200,600+len*3.2));
 const waitMs=s=>{const rd=3500+(s.note||'').split(/\s+/).length*400;return Math.max(rd,s.quick?2600:s.img&&s.img.length>1?7000:5600)};
-function skipMs(){let c=fit([60,-45,175,55]),t=0;for(const s of SKIP){const keys=[...new Set(s.legs.flatMap(l=>[l[0],l[1]]).concat(s.stop?[s.stop]:[]))];
+function skipMs(n=SKIP.length){let c=fit([60,-45,175,55]),t=0;for(const s of FULL.slice(0,n)){const keys=[...new Set(s.legs.flatMap(l=>[l[0],l[1]]).concat(s.stop?[s.stop]:[]))];
  const v=s.box?fit(s.box):fit(boxOf(keys,s.legs.some(l=>l[2]==='air')?1.5:.4));t+=flyMs(c,v,900);c=v;
  for(const l of s.legs){const g=arcPts(l),a=toS(g[0],c),b=toS(g[2],c);t+=legMs(l,Math.hypot(b[0]-a[0],b[1]-a[1]))}
  if(s.focus){const w=fit(s.focus);t+=flyMs(c,w,1100);c=w}t+=waitMs(s)}return t}
@@ -287,7 +287,7 @@ function ui(){
   $('#play').innerHTML=playing?'&#10074;&#10074;':'&#9654;';$('#play').setAttribute('aria-label',playing?'Pause':'Play');
 }
 async function run(i){
-  const my=++tok;cur=i;showStop=false;head=null;live=[];card.classList.remove('on');
+  const my=++tok;cur=i;if(SKIP.length&&sound&&playing){if(i===0)au.pause();else if(au.paused)musicOn(true)}showStop=false;head=null;live=[];card.classList.remove('on');
   done=S.slice(0,i).flatMap(s=>s.legs);ui();
   const s=S[i];const keys=[...new Set(s.legs.flatMap(l=>[l[0],l[1]]).concat(s.stop?[s.stop]:[]))];
   const view=s.box?fit(s.box):fit(boxOf(keys,s.legs.some(l=>l[2]==='air')?1.5:.4));
@@ -307,7 +307,7 @@ async function run(i){
 // ---------- soundtrack: Marco's own recording, played with the animation ----------
 const au=new Audio('../journey/soundtrack.m4a');au.preload='auto';au.playsInline=true;au.loop=true;
 let sound=false;
-const musicOn=fromStart=>{if(fromStart)au.currentTime=SKIP.length?skipMs()/1000:0;au.play().catch(()=>{})};
+const musicOn=fromStart=>{if(SKIP.length){if(cur===0){au.pause();return}if(fromStart||au.paused)au.currentTime=skipMs(SKIP.length+cur)/1000}else if(fromStart)au.currentTime=0;au.play().catch(()=>{})};
 const stopMusic=()=>au.pause();
 $('#go').onclick=()=>{$('#start').hidden=true;sound=true;musicOn(true);muteUI();playing=true;go(0)};
 $('#silent').onclick=()=>{$('#start').hidden=true;muteUI();playing=true;go(0)};
