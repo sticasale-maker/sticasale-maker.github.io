@@ -307,7 +307,7 @@ async function run(i){
 // ---------- soundtrack: Marco's own recording, played with the animation ----------
 const au=new Audio('../journey/soundtrack.m4a');au.preload='auto';au.playsInline=true;au.loop=true;
 let sound=false;
-const musicOn=fromStart=>{if(SKIP.length){if(cur===0){au.pause();return}if(fromStart||au.paused)au.currentTime=skipMs(SKIP.length+cur)/1000}else if(fromStart)au.currentTime=0;au.play().catch(()=>{})};
+const musicOn=fromStart=>{if(SKIP.length){if(cur===0){au.muted=true;au.play().then(()=>{au.pause();au.muted=false}).catch(()=>{au.muted=false});return}if(fromStart||au.paused)au.currentTime=skipMs(SKIP.length+cur)/1000}else if(fromStart)au.currentTime=0;au.play().catch(()=>{})};
 const stopMusic=()=>au.pause();
 $('#go').onclick=()=>{$('#start').hidden=true;sound=true;musicOn(true);muteUI();playing=true;go(0)};
 $('#silent').onclick=()=>{$('#start').hidden=true;muteUI();playing=true;go(0)};
