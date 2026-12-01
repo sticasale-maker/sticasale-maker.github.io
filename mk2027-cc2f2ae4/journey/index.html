@@ -259,7 +259,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function tween(ms,fn,my){return new Promise(res=>{if(reduce)ms=Math.min(ms,1);const t0=performance.now();
   const step=n=>{if(my!==tok)return res(false);const t=Math.min(1,(n-t0)/ms);fn(t);t<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
 const legMs=(l,len)=>Math.max(650,Math.min(l[2]==='air'?2200:1500,400+len*2.2));
-const waitMs=s=>{return s.quick?2600:s.img&&s.img.length>1?7000:5600};
+const waitMs=s=>{if(SKIP.length&&s===S[0])return 0;return s.quick?2600:s.img&&s.img.length>1?7000:5600};
 function skipMs(n=SKIP.length){let c=fit([60,-45,175,55]),t=0;for(const s of FULL.slice(0,n)){const keys=[...new Set(s.legs.flatMap(l=>[l[0],l[1]]).concat(s.stop?[s.stop]:[]))];
  const v=s.box?fit(s.box):fit(boxOf(keys,s.legs.some(l=>l[2]==='air')?1.5:.4));t+=flyMs(c,v,900);c=v;
  for(const l of s.legs){const g=arcPts(l),a=toS(g[0],c),b=toS(g[2],c);t+=legMs(l,Math.hypot(b[0]-a[0],b[1]-a[1]))}
