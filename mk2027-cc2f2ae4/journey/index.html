@@ -71,19 +71,17 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
  .mobilecard{display:block}
 }
 @media(prefers-reduced-motion:reduce){.card,.ph img{transition:none}}
-.np{position:absolute;top:18px;right:18px;width:260px;background:#0b1820f2;border:1px solid #ffffff14;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0008;display:none}
+.np{position:absolute;top:18px;right:18px;max-width:280px;background:#0b1820e6;border:1px solid #ffffff14;border-radius:20px;display:none}
 .np.on{display:block}
-.np iframe{display:block;width:100%;height:146px;border:0}
-.npt{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:13px;font-weight:700}
-.npt span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.npt button{border:0;border-radius:20px;background:#ffffff14;color:var(--ink);font:700 13px "Nunito Sans",sans-serif;padding:8px 12px;cursor:pointer;min-height:36px}
+.np iframe{position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none;border:0}
+.npt{padding:8px 14px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .start{position:absolute;inset:0;display:grid;place-content:center;gap:14px;background:#08141bb3;text-align:center;z-index:5}
 .start[hidden]{display:none}
 .start button{border:0;border-radius:40px;font:800 18px "Nunito Sans",sans-serif;padding:16px 30px;cursor:pointer}
 #go{background:var(--gold);color:#1a1404;box-shadow:0 0 0 8px #ffcf5c33}
 #silent{background:transparent;color:var(--dim);font-size:15px;padding:8px}
 .start p{margin:0;color:var(--dim);font-size:14px}
-@media(max-width:760px){.np{top:10px;right:10px;width:200px}.np iframe{height:113px}}
+@media(max-width:760px){.np{top:10px;right:10px;max-width:220px}}
 </style>
 </head>
 <body>
@@ -98,7 +96,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
  </aside>
  <main id="stage">
   <canvas id="cv" aria-label="Animated route map"></canvas>
-  <div class="np" id="np"><div id="yt"></div><div class="npt"><span id="npTitle"></span></div></div>
+  <div class="np" id="np"><div id="yt"></div><div class="npt" id="npTitle"></div></div>
   <div class="start" id="start"><button id="go">&#9654;&nbsp; Play the journey with music</button><button id="silent">Play without sound</button><p>Songs play through YouTube</p></div>
   <div class="ctrl">
    <button id="prev" aria-label="Previous stop">&#9664;</button>
