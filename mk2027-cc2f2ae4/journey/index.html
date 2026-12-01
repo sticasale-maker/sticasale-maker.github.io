@@ -117,7 +117,7 @@ dxb:[55.36,25.25,'Dubai'],doh:[51.53,25.29,'Doha'],gva:[6.143,46.204,'Geneva'],a
 tur:[7.686,45.07,'Turin'],cam:[9.155,44.35,'Camogli'],gen:[8.93,44.41,'Genoa'],cta:[15.07,37.47,'Catania'],mil:[15.24,38.22,'Milazzo'],sal:[14.835,38.578,'Salina'],str:[15.215,38.80,'Stromboli'],
 mla:[14.48,35.857,'Malta airport'],val:[14.514,35.899,'Valletta'],cir:[14.33,35.99,'Ċirkewwa'],mgr:[14.297,36.025,'Mġarr'],goz:[14.24,36.055,'Gozo'],bri:[16.76,41.14,'Bari'],lec:[18.17,40.352,'Lecce'],
 ost:[17.58,40.73,'Ostuni'],cis:[17.426,40.742,'Cisternino'],tra:[16.41,41.28,'Trani'],pol:[17.22,40.996,'Polignano'],mat:[16.604,40.666,'Matera'],ath:[23.95,37.936,'Athens'],chq:[24.15,35.53,'Chania airport'],
-vam:[24.20,35.408,'Apokoronas'],sfa:[24.137,35.201,'Chora Sfakion'],lou:[24.077,35.197,'Loutro'],chn:[24.018,35.515,'Chania']};
+vam:[24.20,35.408,'Apokoronas'],sfa:[24.137,35.201,'Chora Sfakion'],lou:[24.077,35.197,'Loutro'],chn:[24.018,35.515,'Chania'],bal:[23.585,35.585,'Balos'],ela:[23.54,35.27,'Elafonisi'],fal:[23.57,35.49,'Falassarna']};
 // leg: [from,to,mode,traveller]  modes: air rail road boat walk day
 const S=[
 {chap:'Marco and Massimo in Japan',t:'Sydney to Tokyo',when:'Tue 13 Apr, night flight',who:['marco'],legs:[['syd','hnd','air','marco']],note:'Qantas nonstop, 20:30 → Haneda 05:25 Wednesday. Massimo comes over from Korea and is in Chichibu the evening before.',box:[100,-40,160,45]},
@@ -139,11 +139,12 @@ const S=[
 {n:15,stop:'cis',t:'Cisternino',when:'Mon 17 – Thu 20 May · 3 nights',who:['marco','kelly'],img:['cisternino','trani'],legs:[['lec','ost','road','marco'],['ost','cis','road','marco'],['cis','tra','day','marco'],['tra','pol','day','marco'],['pol','cis','day','marco']],note:'Casa Superga in the white old town. Butcher-grills, Locorotondo, Ceglie, and a coast day: Trani’s cathedral on the water, then Polignano.'},
 {n:16,stop:'mat',t:'Matera',when:'Thu 20 – Sat 22 May · 2 nights',who:['marco','kelly'],img:['matera'],legs:[['cis','mat','road','marco']],note:'A cave room in the Sassi, the walk across the ravine in the Murgia park, the Sassi lit up at dusk.'},
 {chap:'Crete',n:17,stop:'vam',t:'Apokoronas',when:'Sun 23 – Tue 25 May · 2 nights',who:['marco','kelly'],img:['chania1'],legs:[['mat','bri','road','marco'],['bri','ath','air','marco'],['ath','chq','air','marco'],['chq','vam','road','marco']],focus:[23.55,35.05,24.55,35.7],note:'Bari to Athens, a night in Markopoulo by the airport, the early Aegean to Chania. A White Mountain village base, Chania’s harbour, Argyroupoli.'},
+{icon:'↺',t:'Day trips in the west',when:'From the Apokoronas base',who:['marco','kelly'],img:['balos','elafonisi','falassarna'],legs:[['vam','bal','day','marco'],['vam','fal','day','marco'],['vam','ela','day','marco']],focus:[23.4,35.1,24.4,35.72],note:'Drive-and-wander ideas, not all in one day: Balos lagoon below the Gramvousa headland, Elafonisi’s pink sand (Kedrodasos next door is quieter), and sunset at Falassarna. Balos and Elafonisi fill up by midday, so go early.'},
 {n:18,stop:'lou',t:'Loutro',when:'Tue 25 – Wed 26 May · 1 night',who:['marco','kelly'],img:['loutro'],legs:[['vam','sfa','road','marco'],['sfa','lou','boat','marco']],note:'Car-free and reached by boat, quiet once the day boats leave. Next morning the coast path back to Chora Sfakion via Sweetwater Beach.'},
 {n:19,stop:'chn',t:'Chania',when:'Wed 26 – Fri 28 May · 2 nights',who:['marco','kelly'],img:['chania'],legs:[['lou','sfa','walk','marco'],['sfa','chn','road','marco']],note:'Two nights back in town, with Marco’s birthday dinner by the old harbour on Thursday 27 May.'},
 {chap:'Home',t:'Home to Sydney',when:'Fri 28 – Sat 29 May',who:['marco','kelly'],legs:[['chq','ath','air','marco'],['ath','dxb','air','marco'],['dxb','syd','air','marco'],['ath','doh','air','kelly'],['doh','syd','air','kelly']],box:[-5,-40,155,52],note:'Kelly leaves Chania in the morning via Athens and Doha; Marco at 12:55 via Athens and Dubai. Both land in Sydney on Saturday.'}
 ];
-const CRED={"chichibu":"Chichibu Shrine — NY066, CC BY-SA 3.0","hitsujiyama":"Chichibu shibazakura — 雷太, CC BY 2.0","ikaho":"Ikaho Onsen steps — NMaia, CC BY-SA 4.0","tokyo":"Kabukichō, Shinjuku — Basile Morin, CC BY-SA 4.0","geneva":"Jet d'eau, Lake Geneva — Ank Kumar, CC BY-SA 4.0","annecy":"Canal, Old Town, Annecy — Flickr user via Commons, CC BY 2.0","talloires":"Lac d'Annecy at Talloires — Karlheinz Klingbeil, CC BY 4.0","chambery":"Fontaine des éléphants — Florian Pépellin, CC BY-SA 3.0","turin":"Mole Antonelliana, Torino panorama — Panoramio user via Commons, CC BY-SA 3.0","camogli":"Camogli marina — Alessio Sbarbaro, CC BY-SA 2.5","sanfruttuoso":"Abbey of San Fruttuoso — Hayden Soloviev, CC BY 4.0","genoa":"Genova, Spianata — Panoramio user via Commons, CC BY 3.0","salina":"Pollara, Salina — chr, CC BY-SA 3.0","stromboli":"Stromboli eruption — Heinrich Stürzl, CC BY-SA 4.0","valletta":"Saint Christopher Street, Valletta — Rhododendrites, CC BY-SA 4.0","gozo":"Xwejni salt pans — G. Mannaert, CC BY-SA 4.0","lecce":"Santa Croce, Lecce — Ben, CC BY-SA 4.0","cisternino":"Valle d'Itria from Cisternino — Kiuz, public domain","trani":"Trani cathedral from the sea — Ericspe, CC BY-SA 4.0","matera":"Sassi di Matera — Julesvernex2, CC BY-SA 4.0","chania1":"Chania old harbour — Cayambe, CC BY-SA 4.0","loutro":"Loutro — Maesi64, CC0","chania":"Chania lighthouse — Cayambe, CC BY-SA 4.0"};
+const CRED={"chichibu":"Chichibu Shrine — NY066, CC BY-SA 3.0","hitsujiyama":"Chichibu shibazakura — 雷太, CC BY 2.0","ikaho":"Ikaho Onsen steps — NMaia, CC BY-SA 4.0","tokyo":"Kabukichō, Shinjuku — Basile Morin, CC BY-SA 4.0","geneva":"Jet d'eau, Lake Geneva — Ank Kumar, CC BY-SA 4.0","annecy":"Canal, Old Town, Annecy — Flickr user via Commons, CC BY 2.0","talloires":"Lac d'Annecy at Talloires — Karlheinz Klingbeil, CC BY 4.0","chambery":"Fontaine des éléphants — Florian Pépellin, CC BY-SA 3.0","turin":"Mole Antonelliana, Torino panorama — Panoramio user via Commons, CC BY-SA 3.0","camogli":"Camogli marina — Alessio Sbarbaro, CC BY-SA 2.5","sanfruttuoso":"Abbey of San Fruttuoso — Hayden Soloviev, CC BY 4.0","genoa":"Genova, Spianata — Panoramio user via Commons, CC BY 3.0","salina":"Pollara, Salina — chr, CC BY-SA 3.0","stromboli":"Stromboli eruption — Heinrich Stürzl, CC BY-SA 4.0","valletta":"Saint Christopher Street, Valletta — Rhododendrites, CC BY-SA 4.0","gozo":"Xwejni salt pans — G. Mannaert, CC BY-SA 4.0","lecce":"Santa Croce, Lecce — Ben, CC BY-SA 4.0","cisternino":"Valle d'Itria from Cisternino — Kiuz, public domain","trani":"Trani cathedral from the sea — Ericspe, CC BY-SA 4.0","matera":"Sassi di Matera — Julesvernex2, CC BY-SA 4.0","chania1":"Chania old harbour — Cayambe, CC BY-SA 4.0","balos":"Balos lagoon from Gramvousa — Przemek Pietrak, CC BY-SA 3.0","elafonisi":"Pink sand of Elafonisi — Przemek Pietrak, CC BY-SA 3.0","falassarna":"Falassarna — Panoramio user via Commons, CC BY 3.0","loutro":"Loutro — Maesi64, CC0","chania":"Chania lighthouse — Cayambe, CC BY-SA 4.0"};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -154,7 +155,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ---------- left list, legend, credits ----------
 $('#legend').innerHTML=Object.values(C).map(([n,c])=>`<span class="who"><i style="background:${c}"></i>${n}</span>`).join('');
-$('#list').innerHTML=S.map((s,i)=>(s.chap?`<li class="chap">${esc(s.chap)}</li>`:'')+`<li data-i="${i}"><button><span class="num${s.n?'':' t'}">${s.n||'✈'}</span><span><div class="pl${s.n?'':' t'}">${esc(s.t)}</div><div class="sub">${esc(s.when)}</div></span></button></li>`).join('');
+$('#list').innerHTML=S.map((s,i)=>(s.chap?`<li class="chap">${esc(s.chap)}</li>`:'')+`<li data-i="${i}"><button><span class="num${s.n?'':' t'}">${s.n||s.icon||'✈'}</span><span><div class="pl${s.n?'':' t'}">${esc(s.t)}</div><div class="sub">${esc(s.when)}</div></span></button></li>`).join('');
 $('#credits').innerHTML=Object.values(CRED).map(c=>`<p>${esc(c)}</p>`).join('');
 $('#bar').innerHTML=S.map((s,i)=>`<span data-i="${i}" title="${esc(s.t)}"></span>`).join('');
 
@@ -279,34 +280,45 @@ async function run(i){
     const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
     if(!await tween(Math.max(650,Math.min(l[2]==='air'?2200:1500,400+len*2.2)),t=>{x.t=ease(t);head=x.end},my))return}
   head=null;
+  if(i===S.length-1)music(i,'au');
   if(s.focus&&!await fly(fit(s.focus),my,1100))return;
   showStop=true;fillCard(s);card.classList.add('on');
   if(!await wait(s.quick?2600:s.img&&s.img.length>1?7000:5600,my))return;
   if(playing&&i<S.length-1)run(i+1);
-  else if(i===S.length-1){done=S.flatMap(s=>s.legs);live=[];await wait(1200,my)&&fly(fit([-10,-42,158,52]),my,1600);playing=false;ui()}
+  else if(i===S.length-1){done=S.flatMap(s=>s.legs);live=[];await wait(1200,my)&&fly(fit([-10,-42,158,52]),my,1600);playing=false;ui();
+    if(await wait(45000,my)&&sound&&ytReady){looping=true;fadeTo(0,5000,()=>{yt.pauseVideo();curTrack=null;looping=false})}}
 }
 
 // ---------- music, through the official YouTube player ----------
-const TR={jp:[[['rbTsG9jrJsU',58],['C35DrtPlUbc',58]],'Sukiyaki · Kyu Sakamoto'],fr:[[['-0KvBnIvTFs',25],['rzeLynj1GYM',25],['qr33XO5lWAI',25]],'La vie en rose · Édith Piaf'],it:[[['-UkhT0N1aiI',36],['8VGy6OLz0WI',36]],'Volare · Domenico Modugno'],mt:[[['qu-3YoBYrCo',37],['h2Qsr-8WWl4',40],['S4fHMmPqC80',40]],'7th Wonder · Ira Losco'],gr:[[['vxw1QaqnbPU',0],['QskFT7AaKH0',0],['Xsen9Jh-TPo',0]],'Zorba’s Dance · Mikis Theodorakis']};
+const TR={jp:[[['rbTsG9jrJsU',58],['C35DrtPlUbc',58]],'Sukiyaki · Kyu Sakamoto'],fr:[[['-0KvBnIvTFs',25],['rzeLynj1GYM',25],['qr33XO5lWAI',25]],'La vie en rose · Édith Piaf'],it:[[['-UkhT0N1aiI',38],['8VGy6OLz0WI',38]],'Volare · Domenico Modugno'],mt:[[['qu-3YoBYrCo',37],['h2Qsr-8WWl4',40],['S4fHMmPqC80',40]],'7th Wonder · Ira Losco'],gr:[[['vxw1QaqnbPU',0],['QskFT7AaKH0',0],['Xsen9Jh-TPo',0]],'Zorba’s Dance · Mikis Theodorakis'],au:[[['XfR9iY5y94s',28],['EeeBH294v6I',28]],'Down Under · Men at Work']};
 const ld=v=>yt.loadVideoById({videoId:v[0],startSeconds:v[1]});
-let alt=0;
 const trackOf=i=>i<=3?'jp':i<=7?'fr':i<=12?'it':i<=14?'mt':i<=17?'it':'gr';
+// rough loudness match: the 1940s-60s recordings play at full volume, the louder modern masters are turned down
+const GAIN={jp:100,fr:100,it:100,mt:68,gr:80,au:66};
+let alt=0,vol=0,looping=false;const VM=()=>GAIN[curTrack]||85;
 let yt=null,ytReady=false,curTrack=null,sound=false,fadeT=null;
+const cueOf=()=>TR[curTrack][0][alt]||TR[curTrack][0][0];
+function fadeTo(v,ms,then){clearInterval(fadeT);const v0=vol,t0=performance.now();
+  fadeT=setInterval(()=>{const t=Math.min(1,(performance.now()-t0)/ms),e=t*t*(3-2*t);vol=v0+(v-v0)*e;yt.setVolume(Math.round(vol));if(t>=1){clearInterval(fadeT);then&&then()}},50)}
 window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:TR.jp[0][0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},
-  events:{onReady:()=>{ytReady=true},onStateChange:e=>{if(e.data===0&&sound&&curTrack){const v=TR[curTrack][0][alt]||TR[curTrack][0][0];yt.seekTo(v[1],true);yt.playVideo()}},onError:()=>{if(!curTrack)return;alt++;const l=TR[curTrack][0];if(alt<l.length)ld(l[alt])}}})};
+  events:{onReady:()=>{ytReady=true},
+    onStateChange:e=>{if(e.data===0&&sound&&curTrack){yt.seekTo(cueOf()[1],true);yt.playVideo();vol=0;fadeTo(VM(),2500)}},
+    onError:()=>{if(!curTrack)return;alt++;const l=TR[curTrack][0];if(alt<l.length)ld(l[alt])}}})};
 {const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{$('#go').innerHTML='&#9654;&nbsp; Play the journey';$('#silent').hidden=true;$('.start p').hidden=true};document.head.append(sc)}
-function music(i){
-  if(!ytReady||!sound)return;const k=trackOf(i);if(k===curTrack)return;
-  const first=curTrack===null;curTrack=k;$('#npTitle').textContent='♪ '+TR[k][1];clearInterval(fadeT);
-  alt=0;if(first){yt.setVolume(80);ld(TR[k][0][0]);return}
-  let v=80;fadeT=setInterval(()=>{v-=8;yt.setVolume(Math.max(v,0));if(v<=0){clearInterval(fadeT);ld(TR[k][0][0]);
-    let u=0;fadeT=setInterval(()=>{u+=8;yt.setVolume(Math.min(u,80));if(u>=80)clearInterval(fadeT)},80)}},80);
+// fade out over the last seconds of a recording, then back to its chorus and fade in again
+setInterval(()=>{if(!ytReady||!sound||!curTrack||looping||!yt.getDuration)return;const d=yt.getDuration(),t=yt.getCurrentTime();
+  if(d>10&&d-t<3.5){looping=true;fadeTo(0,3000,()=>{yt.seekTo(cueOf()[1],true);fadeTo(VM(),2500,()=>{looping=false})})}},250);
+function music(i,force){
+  if(!ytReady||!sound)return;const k=force||trackOf(i);if(k===curTrack)return;
+  const first=curTrack===null;curTrack=k;alt=0;looping=false;$('#npTitle').textContent='♪ '+TR[k][1];
+  const start=()=>{vol=0;yt.setVolume(0);ld(TR[k][0][0]);fadeTo(VM(),2600)};
+  if(first)start();else fadeTo(0,1800,start);
 }
 $('#go').onclick=()=>{$('#start').hidden=true;if(ytReady){sound=true;music(0)}muteUI();playing=true;go(0)};
 $('#silent').onclick=()=>{$('#start').hidden=true;muteUI();playing=true;go(0)};
 const muteUI=()=>{$('#mute').style.opacity=sound?1:.45;$('#mute').setAttribute('aria-label',sound?'Music off':'Music on');$('#np').classList.toggle('on',sound)};
-$('#mute').onclick=()=>{if(!ytReady)return;sound=!sound;muteUI();if(sound){curTrack=null;music(cur)}else{clearInterval(fadeT);yt.pauseVideo()}};
-const go=i=>{i=Math.max(0,Math.min(S.length-1,i));run(i)};
+$('#mute').onclick=()=>{if(!ytReady)return;sound=!sound;muteUI();if(sound){curTrack=null;music(cur)}else{looping=true;fadeTo(0,900,()=>{yt.pauseVideo();looping=false})}};
+const go=i=>{$('#start').hidden=true;i=Math.max(0,Math.min(S.length-1,i));run(i)};
 $('#list').addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(li)go(+li.dataset.i)});
 $('#bar').addEventListener('click',e=>{const b=e.target.closest('span[data-i]');if(b)go(+b.dataset.i)});
 $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
