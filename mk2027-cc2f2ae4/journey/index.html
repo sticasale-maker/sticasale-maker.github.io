@@ -127,7 +127,7 @@ const S=[
 {chap:'Kelly and Vittoria join in Geneva',t:'Two routes to Geneva',when:'Thu 22 – Fri 23 Apr',who:['marco','kelly'],legs:[['hnd','dxb','air','marco'],['dxb','gva','air','marco'],['syd','doh','air','kelly'],['doh','gva','air','kelly'],['nrt','pus','air','massimo']],box:[0,-40,152,50],note:'Marco: Emirates just after midnight, via Dubai, Geneva 13:15 Thursday. Kelly: Qatar from Sydney with a beach day in Doha, Geneva 07:35 Friday. Massimo flies home from Narita.'},
 {n:4,stop:'gva',t:'Geneva',when:'Thu 22 – Sat 24 Apr · 2 nights (Kelly 1)',who:['marco','kelly','vittoria'],img:['geneva'],legs:[['mon','gva','rail','vittoria']],focus:[5.6,45.7,6.7,46.45],note:'A studio on Rue du Prieuré, between the lake and Cornavin. Marco meets Kelly at the airport on Friday morning, and Vittoria arrives by train from Monza, probably the same day.'},
 {chap:'Giulia joins in Annecy',n:5,stop:'ann',t:'Annecy',when:'Sat 24 – Wed 28 Apr · 4 nights',who:['marco','kelly','giulia','vittoria'],img:['annecy','talloires'],legs:[['gva','ann','rail','marco'],['par','ann','rail','giulia']],focus:[5.5,45.45,6.8,46.35],note:'The Léman Express down from Geneva, and Giulia comes from Paris by TGV for all four nights. The canals, the lake path by bike to Talloires, Mont Veyrier, a boat across the lake.'},
-{n:6,stop:'cha',t:'Chambéry',when:'Wed 28 Apr · lunch stop',who:['marco','kelly','vittoria'],img:['chambery'],legs:[['ann','par','rail','giulia'],['ann','cha','rail','marco']],focus:[5.3,45.2,6.7,46.2],note:'Giulia heads back to Paris. Three hours for the old town, the château of the Dukes of Savoy, the Fontaine des Éléphants and lunch, all near the station.'},
+{n:6,stop:'cha',quick:1,t:'Chambéry',when:'Wed 28 Apr · lunch stop',who:['marco','kelly','vittoria'],img:['chambery'],legs:[['ann','par','rail','giulia'],['ann','cha','rail','marco']],focus:[5.3,45.2,6.7,46.2],note:'Giulia heads back to Paris. Three hours for the old town, the château of the Dukes of Savoy, the Fontaine des Éléphants and lunch, all near the station.'},
 {n:7,stop:'tur',t:'Turin',when:'Wed 28 – Thu 29 Apr · 1 night',who:['marco','kelly','vittoria'],img:['turin'],legs:[['cha','tur','rail','marco']],note:'The TGV through the Fréjus to Porta Susa. Vittoria spends the night in Turin with us: the arcades of Via Po, a bicerin, the Mole at sunset with the Alps behind.'},
 {chap:'Marco and Kelly, south',n:8,stop:'cam',t:'Camogli',when:'Thu 29 Apr – Sat 1 May · 2 nights',who:['marco','kelly'],img:['camogli','sanfruttuoso'],legs:[['tur','mon','rail','vittoria'],['tur','gen','rail','marco'],['gen','cam','rail','marco']],focus:[8.7,44.15,9.45,44.6],note:'Thursday morning Vittoria takes the train home to Milan as we leave for Genoa. The flat on the marina. Focaccia di Recco, then the promontory path to San Fruttuoso abbey early, and the boat on to Portofino.'},
 {n:9,stop:'gen',t:'Genoa',when:'Sat 1 – Sun 2 May · 1 night',who:['marco','kelly'],img:['genoa'],legs:[['cam','gen','rail','marco']],note:'May Day in the old town’s alleys, the port, and the view from Spianata Castelletto.'},
@@ -281,24 +281,25 @@ async function run(i){
   head=null;
   if(s.focus&&!await fly(fit(s.focus),my,1100))return;
   showStop=true;fillCard(s);card.classList.add('on');
-  if(!await wait(s.img&&s.img.length>1?7000:5600,my))return;
+  if(!await wait(s.quick?2600:s.img&&s.img.length>1?7000:5600,my))return;
   if(playing&&i<S.length-1)run(i+1);
   else if(i===S.length-1){done=S.flatMap(s=>s.legs);live=[];await wait(1200,my)&&fly(fit([-10,-42,158,52]),my,1600);playing=false;ui()}
 }
 
 // ---------- music, through the official YouTube player ----------
-const TR={jp:[['rbTsG9jrJsU','8Omyf8JVdww','C35DrtPlUbc'],'Sukiyaki · Kyu Sakamoto'],fr:[['-0KvBnIvTFs','rzeLynj1GYM','qr33XO5lWAI'],'La vie en rose · Édith Piaf'],it:[['-UkhT0N1aiI','qivzSaALee8','8VGy6OLz0WI'],'Volare · Domenico Modugno'],mt:[['h2Qsr-8WWl4','qu-3YoBYrCo','S4fHMmPqC80'],'7th Wonder · Ira Losco'],gr:[['vxw1QaqnbPU','QskFT7AaKH0','Xsen9Jh-TPo'],'Zorba’s Dance · Mikis Theodorakis']};
+const TR={jp:[[['rbTsG9jrJsU',58],['C35DrtPlUbc',58]],'Sukiyaki · Kyu Sakamoto'],fr:[[['-0KvBnIvTFs',25],['rzeLynj1GYM',25],['qr33XO5lWAI',25]],'La vie en rose · Édith Piaf'],it:[[['-UkhT0N1aiI',36],['8VGy6OLz0WI',36]],'Volare · Domenico Modugno'],mt:[[['qu-3YoBYrCo',37],['h2Qsr-8WWl4',40],['S4fHMmPqC80',40]],'7th Wonder · Ira Losco'],gr:[[['vxw1QaqnbPU',0],['QskFT7AaKH0',0],['Xsen9Jh-TPo',0]],'Zorba’s Dance · Mikis Theodorakis']};
+const ld=v=>yt.loadVideoById({videoId:v[0],startSeconds:v[1]});
 let alt=0;
 const trackOf=i=>i<=3?'jp':i<=7?'fr':i<=12?'it':i<=14?'mt':i<=17?'it':'gr';
 let yt=null,ytReady=false,curTrack=null,sound=false,fadeT=null;
-window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:TR.jp[0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},
-  events:{onReady:()=>{ytReady=true},onStateChange:e=>{if(e.data===0&&sound)yt.playVideo()},onError:()=>{if(!curTrack)return;alt++;const l=TR[curTrack][0];if(alt<l.length)yt.loadVideoById(l[alt])}}})};
+window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('yt',{videoId:TR.jp[0][0][0],playerVars:{playsinline:1,rel:0,modestbranding:1},
+  events:{onReady:()=>{ytReady=true},onStateChange:e=>{if(e.data===0&&sound&&curTrack){const v=TR[curTrack][0][alt]||TR[curTrack][0][0];yt.seekTo(v[1],true);yt.playVideo()}},onError:()=>{if(!curTrack)return;alt++;const l=TR[curTrack][0];if(alt<l.length)ld(l[alt])}}})};
 {const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{$('#go').innerHTML='&#9654;&nbsp; Play the journey';$('#silent').hidden=true;$('.start p').hidden=true};document.head.append(sc)}
 function music(i){
   if(!ytReady||!sound)return;const k=trackOf(i);if(k===curTrack)return;
   const first=curTrack===null;curTrack=k;$('#npTitle').textContent='♪ '+TR[k][1];clearInterval(fadeT);
-  alt=0;if(first){yt.setVolume(80);yt.loadVideoById(TR[k][0][0]);return}
-  let v=80;fadeT=setInterval(()=>{v-=8;yt.setVolume(Math.max(v,0));if(v<=0){clearInterval(fadeT);yt.loadVideoById(TR[k][0][0]);
+  alt=0;if(first){yt.setVolume(80);ld(TR[k][0][0]);return}
+  let v=80;fadeT=setInterval(()=>{v-=8;yt.setVolume(Math.max(v,0));if(v<=0){clearInterval(fadeT);ld(TR[k][0][0]);
     let u=0;fadeT=setInterval(()=>{u+=8;yt.setVolume(Math.min(u,80));if(u>=80)clearInterval(fadeT)},80)}},80);
 }
 $('#go').onclick=()=>{$('#start').hidden=true;if(ytReady){sound=true;music(0)}muteUI();playing=true;go(0)};
