@@ -146,7 +146,7 @@ const S=[
 {n:19,stop:'chn',t:'Chania',when:'Wed 26 – Fri 28 May · 2 nights',who:['marco','kelly'],img:['chania'],legs:[['lou','sfa','walk','marco'],['sfa','chn','road','marco']],note:'Two nights back in town, with Marco’s birthday dinner by the old harbour on Thursday 27 May.'},
 {chap:'Home',t:'Home to Sydney',when:'Fri 28 – Sat 29 May',who:['marco','kelly'],legs:[['chq','ath','air','marco'],['ath','dxb','air','marco'],['dxb','syd','air','marco'],['ath','doh','air','kelly'],['doh','syd','air','kelly']],box:[-5,-40,155,52],note:'Kelly leaves Chania in the morning via Athens and Doha; Marco at 12:55 via Athens and Dubai. Both land in Sydney on Saturday.'}
 ];
-if(/[?&]europe\b/.test(location.search)){S.splice(0,4);delete C.massimo;
+let SKIP=[];if(/[?&]europe\b/.test(location.search)){SKIP=S.splice(0,4);delete C.massimo;
  for(const x of S){x.legs=x.legs.filter(l=>l[3]!=='massimo');x.who=x.who.filter(w=>w!=='massimo');if(x.note)x.note=x.note.replace(/\s*Massimo flies home from Narita\./,'')}
  S[0].chap='Marco from Japan, Kelly from Australia';
  document.querySelector('.eyebrow').textContent='Spring 2027 · 22 Apr – 29 May';
@@ -258,7 +258,14 @@ let showStop=false;
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function tween(ms,fn,my){return new Promise(res=>{if(reduce)ms=Math.min(ms,1);const t0=performance.now();
   const step=n=>{if(my!==tok)return res(false);const t=Math.min(1,(n-t0)/ms);fn(t);t<1?requestAnimationFrame(step):res(true)};requestAnimationFrame(step)})}
-async function fly(to,my,min=900){const f=izoom(cam,to);const ms=Math.max(min,Math.min(3200,f.ms*1.1));return tween(ms,t=>{cam=f(ease(t))},my)}
+const legMs=(l,len)=>Math.max(650,Math.min(l[2]==='air'?2200:1500,400+len*2.2));
+const waitMs=s=>{return s.quick?2600:s.img&&s.img.length>1?7000:5600};
+function skipMs(){let c=fit([60,-45,175,55]),t=0;for(const s of SKIP){const keys=[...new Set(s.legs.flatMap(l=>[l[0],l[1]]).concat(s.stop?[s.stop]:[]))];
+ const v=s.box?fit(s.box):fit(boxOf(keys,s.legs.some(l=>l[2]==='air')?1.5:.4));t+=flyMs(c,v,900);c=v;
+ for(const l of s.legs){const g=arcPts(l),a=toS(g[0],c),b=toS(g[2],c);t+=legMs(l,Math.hypot(b[0]-a[0],b[1]-a[1]))}
+ if(s.focus){const w=fit(s.focus);t+=flyMs(c,w,1100);c=w}t+=waitMs(s)}return t}
+const flyMs=(c,to,min)=>{const f=izoom(c,to);return Math.max(min,Math.min(3200,f.ms*1.1))};
+async function fly(to,my,min=900){const f=izoom(cam,to);const ms=flyMs(cam,to,min);return tween(ms,t=>{cam=f(ease(t))},my)}
 const wait=(ms,my)=>new Promise(r=>setTimeout(()=>r(my===tok),reduce?Math.min(ms,4000):ms));
 
 // ---------- card ----------
@@ -287,11 +294,11 @@ async function run(i){
   if(!await fly(view,my))return;
   for(const l of s.legs){const x={l,t:0};live.push(x);const g=arcPts(l);const a=toS(g[0]),b=toS(g[2]);
     const len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-    if(!await tween(Math.max(650,Math.min(l[2]==='air'?2200:1500,400+len*2.2)),t=>{x.t=ease(t);head=x.end},my))return}
+    if(!await tween(legMs(l,len),t=>{x.t=ease(t);head=x.end},my))return}
   head=null;
   if(s.focus&&!await fly(fit(s.focus),my,1100))return;
   showStop=true;fillCard(s);card.classList.add('on');
-  if(!await wait(s.quick?2600:s.img&&s.img.length>1?7000:5600,my))return;
+  if(!await wait(waitMs(s),my))return;
   if(playing&&i<S.length-1)run(i+1);
   else if(i===S.length-1){done=S.flatMap(s=>s.legs);live=[];await wait(1200,my)&&fly(fit([-10,-42,158,52]),my,1600);playing=false;ui();
     }
@@ -300,7 +307,7 @@ async function run(i){
 // ---------- soundtrack: Marco's own recording, played with the animation ----------
 const au=new Audio('soundtrack.m4a');au.preload='auto';au.playsInline=true;
 let sound=false;
-const musicOn=fromStart=>{if(fromStart)au.currentTime=0;au.play().catch(()=>{})};
+const musicOn=fromStart=>{if(fromStart)au.currentTime=SKIP.length?skipMs()/1000:0;au.play().catch(()=>{})};
 const stopMusic=()=>au.pause();
 $('#go').onclick=()=>{$('#start').hidden=true;sound=true;musicOn(true);muteUI();playing=true;go(0)};
 $('#silent').onclick=()=>{$('#start').hidden=true;muteUI();playing=true;go(0)};
