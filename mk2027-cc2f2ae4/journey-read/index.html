@@ -83,12 +83,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .start p{margin:0;color:var(--dim);font-size:14px}
 @media(max-width:760px){.np{top:10px;right:10px;max-width:220px}}
 .back{display:inline-block;color:var(--cyan);font-weight:700;font-size:14px;text-decoration:none;margin:0 0 14px}.back:hover{text-decoration:underline}
+.toplinks{display:flex;gap:18px;align-items:baseline;margin:0 0 14px}.toplinks .back{margin:0}.share{all:unset;cursor:pointer;color:var(--cyan);font-weight:700;font-size:14px}.share:hover{text-decoration:underline}
 </style>
 </head>
 <body>
 <div class="app">
  <aside>
-  <a class="back" href="../">&larr; Back to the itinerary</a>
+  <div class="toplinks"><a class="back" href="../">&larr; Back to the itinerary</a><button class="share" id="share" type="button">Share &#8599;</button></div>
   <p class="eyebrow">Spring 2027 · 13 Apr – 29 May</p>
   <h1>Japan to Crete, the long way round</h1>
   <p class="lede">Marco and Massimo in the Japanese hills, then Kelly from Geneva, Giulia and Vittoria in Annecy, and south through Italy, Malta and Greece.</p>
@@ -309,6 +310,12 @@ const ro=new ResizeObserver(()=>{layout()});ro.observe(stage);
 layout();cam=fit([60,-45,175,55]);requestAnimationFrame(draw);
 fetch('../journey/map.json').then(r=>r.json()).then(j=>{M=j;layers()});
 }
+</script>
+<script>
+document.getElementById('share').onclick=async e=>{const b=e.currentTarget,u=location.href.split('#')[0],t=document.title;
+ if(navigator.share){try{await navigator.share({title:t,url:u})}catch(_){};return}
+ try{await navigator.clipboard.writeText(u);b.textContent='Link copied'}catch(_){prompt('Copy this link',u);return}
+ setTimeout(()=>{b.innerHTML='Share &#8599;'},2000)};
 </script>
 </body>
 </html>
